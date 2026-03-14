@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Amyrah</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+background:#050510;
+font-family:Poppins;
+overflow:hidden;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+canvas{
+position:absolute;
+top:0;
+left:0;
+}
+
+.scene{
+position:absolute;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+width:100%;
+height:100%;
+}
+
+#scene2,#scene3,#scene4{
+display:none;
+}
+
+h1{
+font-family:"Great Vibes";
+font-size:60px;
+color:#ff7eb3;
+text-shadow:0 0 25px #ff7eb3;
+}
+
+.card{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(10px);
+padding:40px;
+border-radius:20px;
+max-width:380px;
+box-shadow:0 0 40px rgba(0,0,0,0.7);
+}
+
+button{
+margin-top:30px;
+padding:14px 32px;
+border:none;
+border-radius:30px;
+background:#ff4d88;
+color:white;
+font-size:18px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+.heart{
+position:absolute;
+font-size:20px;
+color:#ff4d88;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);opacity:1}
+100%{transform:translateY(-10vh);opacity:0}
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<div id="scene1" class="scene">
+<h1>Amyrah</h1>
+<p>I made something special for you</p>
+<button onclick="next1()">Start</button>
+</div>
+
+<div id="scene2" class="scene">
+<div class="card">
+<h1>Hello</h1>
+<p>
+Even though we haven't met for a long time,
+you are still someone very special to me.
+</p>
+<button onclick="next2()">Continue</button>
+</div>
+</div>
+
+<div id="scene3" class="scene">
+<div class="card">
+<h1>Happy Birthday</h1>
+<p>
+May your life be filled with happiness,
+beautiful memories and endless smiles.
+</p>
+<button onclick="celebrate()">Celebrate</button>
+</div>
+</div>
+
+<div id="scene4" class="scene">
+<h1>Happy Birthday Amyrah</h1>
+</div>
+
+<script>
+
+function next1(){
+document.getElementById("scene1").style.display="none";
+document.getElementById("scene2").style.display="flex";
+}
+
+function next2(){
+document.getElementById("scene2").style.display="none";
+document.getElementById("scene3").style.display="flex";
+}
+
+function celebrate(){
+document.getElementById("scene3").style.display="none";
+document.getElementById("scene4").style.display="flex";
+
+confetti({
+particleCount:200,
+spread:120,
+origin:{y:0.6}
+});
+}
+
+function heart(){
+const h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤";
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>{h.remove()},6000);
+}
+
+setInterval(heart,300);
+
+const canvas=document.getElementById("stars");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let stars=[];
+
+for(let i=0;i<120;i++){
+stars.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*1.5
+});
+}
+
+function draw(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="white";
+stars.forEach(s=>{
+ctx.beginPath();
+ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+ctx.fill();
+});
+}
+
+function animate(){
+draw();
+requestAnimationFrame(animate);
+}
+
+animate();
+
+</script>
+
+</body>
+</html>
